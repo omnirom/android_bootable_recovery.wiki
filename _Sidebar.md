@@ -1,1 +1,0 @@
-https://github.com/omnirom/android_bootable_recovery.wiki.git
