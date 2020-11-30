@@ -1,3 +1,3 @@
-# [DEV] How to compile TWRP touch recovery
-## Before you compile
-## RECOERY.fstab
+# [[DEV] How to compile TWRP touch recovery](https://github.com/omnirom/android_bootable_recovery/wiki/%5BDEV%5DHow-to-compile-TWRP-touch-recovery)
+## [Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/Before-you-compile)
+## [RECOERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/RECOVERY.fstab)
