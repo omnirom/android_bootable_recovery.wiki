@@ -1,4 +1,7 @@
 # [[DEV] How to compile TWRP touch recovery](https://github.com/omnirom/android_bootable_recovery/wiki/%5BDEV%5DHow-to-compile-TWRP-touch-recovery)
 ## [Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/Before-you-compile)
 ## [RECOERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/RECOVERY.fstab)
-# [Old guide](https://forum.xda-developers.com/showpost.php?p=65482905)
+# [Old guide](https://github.com/omnirom/android_bootable_recovery/wiki/Old-guide)
+## [Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Before-you-compile)
+## [RECOVERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/RECOVERY.fstab)
+## [Notes about 4.4 KitKat ROMs and SELinux](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Notes-about-4.4-Kit-Kat-ROMs-and-SELinux)
