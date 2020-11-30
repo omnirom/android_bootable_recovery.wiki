@@ -34,3 +34,5 @@ BOARD_HAS_NO_REAL_SDCARD := true -- disables things like sdcard partitioning and
 `BOARD_HAS_FLIPPED_SCREEN := true` -- flips the screen upside down for screens that were mounted upside-down
 
 There are other build flags which you can locate by scanning the Android.mk files in the recovery source. Most of the other build flags are not often used and thus I won't document them all here.
+
+[NEXT: RECOVERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/RECOVERY.fstab)
