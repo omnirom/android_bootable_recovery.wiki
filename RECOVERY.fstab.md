@@ -126,4 +126,4 @@ Replace the # with the core count +1, so if you have a dual core it's -j3 and a 
 
 Most Samsung devices have the recovery included as an extra ramdisk in the boot image instead of a separate recovery partition as found on most other devices.
 
-Old guide here: https://forum.xda-developers.com/showpost.php?p=65482905&postcount=1471
+Old guide is available [here](https://github.com/omnirom/android_bootable_recovery/wiki/Old-guide).
