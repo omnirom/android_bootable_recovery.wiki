@@ -8,3 +8,5 @@ Select the newest branch available. This step is not necessary with Omni because
 
 If you are only interested in building TWRP, you may want to try working with a smaller tree. You can try using this manifest. It should work in most cases but there may be some situations where you will need more repos in your tree than this manifest provides:
 https://github.com/minimal-manifest-twrp
+
+[NEXT: Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/Before-you-compile)
