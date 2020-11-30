@@ -62,3 +62,5 @@ This flag has multiple options, but can be used to set different graphics modes 
 `BOARD_HAS_FLIPPED_SCREEN := true` -- flips the screen upside down for screens that were mounted upside-down
 
 `TARGET_PREBUILT_RECOVERY_KERNEL := path/to/kernel` -- use to specify a kernel specifically for building recovery
+
+[NEXT: RECOVERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-RECOVERY.fstab)
