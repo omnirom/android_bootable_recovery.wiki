@@ -84,4 +84,4 @@ Replace the # with the core count +1, so if you have a dual core it's -j3 and a 
 
 Most Samsung devices have the recovery included as an extra ramdisk in the boot image instead of a separate recovery partition as found on most other devices.
 
-[Notes about 4.4 KitKat Roms and SELinux](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Notes-about-4.4-Kit-Kat-ROMs-and-SELinux)
+[Notes about 4.4 KitKat ROMs and SELinux](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Notes-about-4.4-Kit-Kat-ROMs-and-SELinux)
