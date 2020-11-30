@@ -2,3 +2,4 @@
 ## [Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/Before-you-compile)
 ## [RECOERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/RECOVERY.fstab)
 # [Old guide](https://forum.xda-developers.com/showpost.php?p=65482905)
+* Please use the old guide only if you're building for older versions.
