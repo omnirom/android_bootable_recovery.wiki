@@ -11,3 +11,5 @@ If you are using CM 12.0 then you will probably want to cherry pick this patch i
 
 If you are in a bind and want to try working with a smaller tree either due to disk space or download size, you can try using this manifest. It should work in most cases but there may be some situations where you will need more repos in your tree than this manifest provides:
 https://github.com/marduk191/recovery_manifest
+
+[NEXT: Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Before-you-compile)
