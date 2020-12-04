@@ -16,8 +16,7 @@ Here's a sample TWRP fstab for the Galaxy S4 that we will use for reference:
         /efs        ext4        /dev/block/platform/msm_sdcc.1/by-name/efs                            flags=display="EFS";backup=1
         /external_sd     vfat       /dev/block/mmcblk1p1    /dev/block/mmcblk1   flags=display="Micro SDcard";storage;wipeingui;removable
         /usb-otg         vfat       /dev/block/sda1         /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable
-        /preload    ext4        /dev/block/platform/msm_sdcc.1/by-name/hidden                            
-        flags=display="Preload";wipeingui;backup=1
+        /preload    ext4        /dev/block/platform/msm_sdcc.1/by-name/hidden                            flags=display="Preload";wipeingui;backup=1
         /modem      ext4        /dev/block/platform/msm_sdcc.1/by-name/apnhlos
         /mdm		emmc		/dev/block/platform/msm_sdcc.1/by-name/mdm
 
