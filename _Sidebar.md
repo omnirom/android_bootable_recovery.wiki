@@ -3,5 +3,5 @@
 ## [RECOERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/RECOVERY.fstab)
 # [Old guide](https://github.com/omnirom/android_bootable_recovery/wiki/Old-guide)
 ## [Before you compile](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Before-you-compile)
-## [RECOVERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5DRECOVERY.fstab)
+## [RECOVERY.fstab](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-RECOVERY.fstab)
 ## [Notes about 4.4 KitKat ROMs and SELinux](https://github.com/omnirom/android_bootable_recovery/wiki/%5BOLD%5D-Notes-about-4.4-Kit-Kat-ROMs-and-SELinux)
