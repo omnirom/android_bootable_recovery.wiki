@@ -2,27 +2,33 @@ TWRP 2.5 and higher supports some new recovery.fstab features that you can use t
 
 Note that TWRP only supports v2 fstabs in version 3.2.0 and higher. You will still need to use the "old" format of fstab for older TWRP (example of that format is below), and even TWRP 3.2.0 still supports the v1 format in addition to the v2 format. To maximize TWRP's compatibility with your build tree, you can create a twrp.fstab and use PRODUCT_COPY_FILES to place the file in /etc/twrp.fstab When TWRP boots, if it finds a twrp.fstab in the ramdisk it will rename /etc/recovery.fstab to /etc/recovery.fstab.bak and then rename /etc/twrp.fstab to /etc/recovery.fstab. Effectively this will "replace" the fstab 2 file that your device files are providing with the TWRP fstab allowing you to maintain compatibility within your device files and with other recoveries.
 
-        PRODUCT_COPY_FILES += device/lge/hammerhead/twrp.fstab:recovery/root/etc/twrp.fstab
+```
+PRODUCT_COPY_FILES += device/lge/hammerhead/twrp.fstab:recovery/root/etc/twrp.fstab
+```
 
 The fstab in TWRP can contain some "flags" for each partition listed in the fstab.
 
 Here's a sample TWRP fstab for the Galaxy S4 that we will use for reference:
 
-        /boot       emmc        /dev/block/platform/msm_sdcc.1/by-name/boot
-        /system     ext4        /dev/block/platform/msm_sdcc.1/by-name/system
-        /data       ext4        /dev/block/platform/msm_sdcc.1/by-name/userdata length=-16384
-        /cache      ext4        /dev/block/platform/msm_sdcc.1/by-name/cache
-        /recovery   emmc        /dev/block/platform/msm_sdcc.1/by-name/recovery
-        /efs        ext4        /dev/block/platform/msm_sdcc.1/by-name/efs                            flags=display="EFS";backup=1
-        /external_sd     vfat       /dev/block/mmcblk1p1    /dev/block/mmcblk1   flags=display="Micro SDcard";storage;wipeingui;removable
-        /usb-otg         vfat       /dev/block/sda1         /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable
-        /preload    ext4        /dev/block/platform/msm_sdcc.1/by-name/hidden                            flags=display="Preload";wipeingui;backup=1
-        /modem      ext4        /dev/block/platform/msm_sdcc.1/by-name/apnhlos
-        /mdm		emmc		/dev/block/platform/msm_sdcc.1/by-name/mdm
+```
+/boot       emmc        /dev/block/platform/msm_sdcc.1/by-name/boot
+/system     ext4        /dev/block/platform/msm_sdcc.1/by-name/system
+/data       ext4        /dev/block/platform/msm_sdcc.1/by-name/userdata length=-16384
+/cache      ext4        /dev/block/platform/msm_sdcc.1/by-name/cache
+/recovery   emmc        /dev/block/platform/msm_sdcc.1/by-name/recovery
+/efs        ext4        /dev/block/platform/msm_sdcc.1/by-name/efs                            flags=display="EFS";backup=1
+/external_sd     vfat       /dev/block/mmcblk1p1    /dev/block/mmcblk1   flags=display="Micro SDcard";storage;wipeingui;removable
+/usb-otg         vfat       /dev/block/sda1         /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable
+/preload    ext4        /dev/block/platform/msm_sdcc.1/by-name/hidden                            flags=display="Preload";wipeingui;backup=1
+/modem      ext4        /dev/block/platform/msm_sdcc.1/by-name/apnhlos
+/mdm		emmc		/dev/block/platform/msm_sdcc.1/by-name/mdm
+```
 
 Flags are added to the end of the partition listing in the fstab separated by white space (spaces or tabs are fine). The flags affect only that partition but not any of the others. Flags are separated by semicolons. If your display name is going to have a space, you must surround the display name with quotes.
 
-        /external_sd  vfat  /dev/block/mmcblk1p1  flags=display="Micro SDcard";storage;wipeingui;removable
+```
+/external_sd  vfat  /dev/block/mmcblk1p1  flags=display="Micro SDcard";storage;wipeingui;removable
+```
 
 The flags for this partition give it a display name of "Micro SDcard" which is displayed to the user. wipeingui makes this partition available for wiping in the advanced wipe menu. The removable flag indicates that sometimes this partition may not be present preventing mounting errors from being displayed during startup. Here is a full list of flags:
 
@@ -62,9 +68,11 @@ The flags for this partition give it a display name of "Micro SDcard" which is d
 
 `subpartitionof=` -- must be succeeded by the equals sign and the path of the partition it is a subpartition of. A subpartition is treated as "part" of the main partition so for instance, TWRP automatically makes /datadata a subpartition of /data. This means that /datadata will not show up in the GUI listings, but /datadata would be wiped, backed up, restored, mounted, and unmounted anytime those operations are performed on /data. A good example of the use of subpartitions is the 3x efs partitions on the LG Optimus G:
 
-        /efs1         emmc   /dev/block/mmcblk0p12 flags=backup=1;display=EFS
-        /efs2         emmc   /dev/block/mmcblk0p13 flags=backup=1;subpartitionof=/efs1
-        /efs3         emmc   /dev/block/mmcblk0p14 flags=backup=1;subpartitionof=/efs1
+```
+/efs1         emmc   /dev/block/mmcblk0p12 flags=backup=1;display=EFS
+/efs2         emmc   /dev/block/mmcblk0p13 flags=backup=1;subpartitionof=/efs1
+/efs3         emmc   /dev/block/mmcblk0p14 flags=backup=1;subpartitionof=/efs1
+```
 
 This lumps all 3 partitions into a single "EFS" entry in the TWRP GUI allowing all three to be backed up and restored together under a single entry.
 
@@ -72,38 +80,43 @@ As of TWRP 3.2.0, TWRP now supports a version 2 fstab like those that have been 
 
 This is a v1 fstab line with a wildcard intended for a USB OTG drive. All partitions should show up in the list of available storage devices when the user plugs in a drive:
 
-        /usb-otg  vfat   /dev/block/sda*  flags=removable;storage;display=USB-OTG
+```
+/usb-otg  vfat   /dev/block/sda*  flags=removable;storage;display=USB-OTG
+```
 
 This line is straight from the v2 fstab for the same device and also should work. In this case the kernel will notify us that new devices have been added or removed via `uevents`:
 
-        /devices/soc.0/f9200000.ssusb/f9200000.dwc3/xhci-hcd.0.auto/usb*    auto      auto    defaults      voldmanaged=usb:auto
+```
+/devices/soc.0/f9200000.ssusb/f9200000.dwc3/xhci-hcd.0.auto/usb*    auto      auto    defaults      voldmanaged=usb:auto
+```
 
 In addition to the v2 fstab, you can include /etc/twrp.flags which uses the v1 fstab format. The twrp.flags file can be used to supplement the v2 fstab with TWRP flags, additional partitions not included in the v2 fstab, and to override settings in the v2 fstab. For example, I have a Huawei device with the following stock v2 fstab present as /etc/recovery.fstab
 
-        # Android fstab file.
-        #<src>                                                  <mnt_point>         <type>    <mnt_flags and options>                       
-        <fs_mgr_flags>
-        # The filesystem that contains the filesystem checker binary (typically /system) cannot
-        # specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
-        /dev/block/bootdevice/by-name/system    /system    ext4    ro,barrier=1    wait,verify
-        /dev/block/bootdevice/by-name/cust    /cust    ext4    ro,barrier=1    wait,verify
-        /devices/hi_mci.1/mmc_host/mmc1/*                       auto                auto      defaults                                      
-        voldmanaged=sdcard:auto,noemulatedsd
-        /devices/hisi-usb-otg/usb1/*                            auto                auto      defaults                                      
-        voldmanaged=usbotg:auto
-        /dev/block/bootdevice/by-name/userdata         /data                f2fs     nosuid,nodev,noatime,discard,inline_data,inline_xattr wait,forceencrypt=footer,check
-        /dev/block/bootdevice/by-name/cache         /cache                ext4      rw,nosuid,nodev,noatime,data=ordered wait,check
-        /dev/block/bootdevice/by-name/splash2         /splash2                ext4      rw,nosuid,nodev,noatime,data=ordered,context=u:object_r:splash2_data_file:s0 wait,check
-        /dev/block/bootdevice/by-name/secure_storage         /sec_storage                ext4      rw,nosuid,nodev,noatime,discard,auto_da_alloc,mblk_io_submit,data=journal,context=u:object_r:teecd_data_file:s0 wait,check
+```
+# Android fstab file.
+#<src>                                                  <mnt_point>         <type>    <mnt_flags and options>                       <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+/dev/block/bootdevice/by-name/system    /system    ext4    ro,barrier=1    wait,verify
+/dev/block/bootdevice/by-name/cust    /cust    ext4    ro,barrier=1    wait,verify
+/devices/hi_mci.1/mmc_host/mmc1/*                       auto                auto      defaults                                      voldmanaged=sdcard:auto,noemulatedsd
+/devices/hisi-usb-otg/usb1/*                            auto                auto      defaults                                      voldmanaged=usbotg:auto
+/dev/block/bootdevice/by-name/userdata         /data                f2fs     nosuid,nodev,noatime,discard,inline_data,inline_xattr wait,forceencrypt=footer,check
+/dev/block/bootdevice/by-name/cache         /cache                ext4      rw,nosuid,nodev,noatime,data=ordered wait,check
+/dev/block/bootdevice/by-name/splash2         /splash2                ext4      rw,nosuid,nodev,noatime,data=ordered,context=u:object_r:splash2_data_file:s0 wait,check
+/dev/block/bootdevice/by-name/secure_storage         /sec_storage                ext4      rw,nosuid,nodev,noatime,discard,auto_da_alloc,mblk_io_submit,data=journal,context=u:object_r:teecd_data_file:s0 wait,check
+```
 
 In addition I have also included this in /etc/twrp.flags:
 
-        /recovery     emmc       /dev/block/platform/hi_mci.0/by-name/recovery   flags=backup=1
-        /cust         ext4       /dev/block/platform/hi_mci.0/by-name/cust       flags=display="Cust";backup=1
-        /misc         emmc       /dev/block/platform/hi_mci.0/by-name/misc
-        /oeminfo      emmc       /dev/block/platform/hi_mci.0/by-name/oeminfo    flags=display="OEMinfo";backup=1
-        /data         f2fs       /dev/block/dm-0
-        /system_image emmc       /dev/block/platform/hi_mci.0/by-name/system
+```
+/recovery     emmc       /dev/block/platform/hi_mci.0/by-name/recovery   flags=backup=1
+/cust         ext4       /dev/block/platform/hi_mci.0/by-name/cust       flags=display="Cust";backup=1
+/misc         emmc       /dev/block/platform/hi_mci.0/by-name/misc
+/oeminfo      emmc       /dev/block/platform/hi_mci.0/by-name/oeminfo    flags=display="OEMinfo";backup=1
+/data         f2fs       /dev/block/dm-0
+/system_image emmc       /dev/block/platform/hi_mci.0/by-name/system
+```
 
 The first 2 lines in twrp.flags adds the boot and recovery partitions which were not present at all in the v2 fstab. The /cust line in the twrp.flags file is added to tell TWRP to allow users to back up the cust partition and to give it a slightly better display name. The /misc partition is also only present in the twrp.flags file. Much like the /cust partition, the /oeminfo partition is in the twrp.flags file to tell TWRP to allow users to back it up and give a display name. The /data line is needed because this Huawei device, like many Huawei devices, is encrypted but the encryption uses some special Huawei binaries and is encrypted with some sort of default password that the user cannot change. We use the Huawei binaries to decrypt the device automatically in recovery. The /data line here tells TWRP to use /dev/block/dm-0 instead of /dev/block/bootdevice/by-name/userdata which is required for proper mounting, etc. Lastly we have the /system_image line so that TWRP will add a system image option for backup and restore.
 
@@ -117,11 +130,15 @@ Once you get Omni or CM synced and your TWRP flags set, you should do a source `
 
 After `lunch` finishes successfully for your device this is the command used for most devices:
 
-        make clean && make -j# recoveryimage
+```
+make clean && make -j# recoveryimage
+```
 
 Replace the # with the core count +1, so if you have a dual core it's -j3 and a quad core becomes -j5, etc. If you're dealing with a "typical" Samsung device, then you'll need to run:
 
-        make -j# bootimage
+```
+make -j# bootimage
+```
 
 Most Samsung devices have the recovery included as an extra ramdisk in the boot image instead of a separate recovery partition as found on most other devices.
 
