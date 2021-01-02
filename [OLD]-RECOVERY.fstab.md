@@ -2,27 +2,33 @@ TWRP 2.5 and higher supports some new recovery.fstab features that you can use t
 
 Note that TWRP does not currently support the "fstab 2" version of fstab files seen in 4.3 or higher. You will still need to use the "old" format of fstab for TWRP (example of that format is below). To maximize TWRP's compatibility with your build tree, you can create a twrp.fstab and use PRODUCT_COPY_FILES to place the file in /etc/twrp.fstab When TWRP boots, if it finds a twrp.fstab in the ramdisk it will rename /etc/recovery.fstab to /etc/recovery.fstab.bak and then rename /etc/twrp.fstab to /etc/recovery.fstab. Effectively this will "replace" the fstab 2 file that your device files are providing with the TWRP fstab allowing you to maintain compatibility within your device files and with other recoveries.
 
-        PRODUCT_COPY_FILES += device/lge/hammerhead/twrp.fstab:recovery/root/etc/twrp.fstab
+```
+PRODUCT_COPY_FILES += device/lge/hammerhead/twrp.fstab:recovery/root/etc/twrp.fstab
+```
 
 The fstab in TWRP can contain some "flags" for each partition listed in the fstab.
 
 Here's a sample TWRP fstab for the Galaxy S4 that we will use for reference:
 
-        /boot       emmc        /dev/block/platform/msm_sdcc.1/by-name/boot
-        /system     ext4        /dev/block/platform/msm_sdcc.1/by-name/system
-        /data       ext4        /dev/block/platform/msm_sdcc.1/by-name/userdata length=-16384
-        /cache      ext4        /dev/block/platform/msm_sdcc.1/by-name/cache
-        /recovery   emmc        /dev/block/platform/msm_sdcc.1/by-name/recovery
-        /efs        ext4        /dev/block/platform/msm_sdcc.1/by-name/efs                            flags=display="EFS";backup=1
-        /external_sd     vfat       /dev/block/mmcblk1p1    /dev/block/mmcblk1   flags=display="Micro SDcard";storage;wipeingui;removable
-        /usb-otg         vfat       /dev/block/sda1         /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable
-        /preload    ext4        /dev/block/platform/msm_sdcc.1/by-name/hidden                            flags=display="Preload";wipeingui;backup=1
-        /modem      ext4        /dev/block/platform/msm_sdcc.1/by-name/apnhlos
-        /mdm		emmc		/dev/block/platform/msm_sdcc.1/by-name/mdm
+```
+/boot       emmc        /dev/block/platform/msm_sdcc.1/by-name/boot
+/system     ext4        /dev/block/platform/msm_sdcc.1/by-name/system
+/data       ext4        /dev/block/platform/msm_sdcc.1/by-name/userdata length=-16384
+/cache      ext4        /dev/block/platform/msm_sdcc.1/by-name/cache
+/recovery   emmc        /dev/block/platform/msm_sdcc.1/by-name/recovery
+/efs        ext4        /dev/block/platform/msm_sdcc.1/by-name/efs                            flags=display="EFS";backup=1
+/external_sd     vfat       /dev/block/mmcblk1p1    /dev/block/mmcblk1   flags=display="Micro SDcard";storage;wipeingui;removable
+/usb-otg         vfat       /dev/block/sda1         /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable
+/preload    ext4        /dev/block/platform/msm_sdcc.1/by-name/hidden                            flags=display="Preload";wipeingui;backup=1
+/modem      ext4        /dev/block/platform/msm_sdcc.1/by-name/apnhlos
+/mdm		emmc		/dev/block/platform/msm_sdcc.1/by-name/mdm
+```
 
 Flags are added to the end of the partition listing in the fstab separated by white space (spaces or tabs are fine). The flags affect only that partition but not any of the others. Flags are separated by semicolons. If your display name is going to have a space, you must surround the display name with quotes.
 
-        /external_sd  vfat  /dev/block/mmcblk1p1  flags=display="Micro SDcard";storage;wipeingui;removable
+```
+/external_sd  vfat  /dev/block/mmcblk1p1  flags=display="Micro SDcard";storage;wipeingui;removable
+```
 
 The flags for this partition give it a display name of "Micro SDcard" which is displayed to the user. wipeingui makes this partition available for wiping in the advanced wipe menu. The removable flag indicates that sometimes this partition may not be present preventing mounting errors from being displayed during startup. Here is a full list of flags:
 
@@ -62,9 +68,11 @@ The flags for this partition give it a display name of "Micro SDcard" which is d
 
 `subpartitionof=` -- must be succeeded by the equals sign and the path of the partition it is a subpartition of. A subpartition is treated as "part" of the main partition so for instance, TWRP automatically makes /datadata a subpartition of /data. This means that /datadata will not show up in the GUI listings, but /datadata would be wiped, backed up, restored, mounted, and unmounted anytime those operations are performed on /data. A good example of the use of subpartitions is the 3x efs partitions on the LG Optimus G:
 
-        /efs1         emmc   /dev/block/mmcblk0p12 flags=backup=1;display=EFS
-        /efs2         emmc   /dev/block/mmcblk0p13 flags=backup=1;subpartitionof=/efs1
-        /efs3         emmc   /dev/block/mmcblk0p14 flags=backup=1;subpartitionof=/efs1
+```
+/efs1         emmc   /dev/block/mmcblk0p12 flags=backup=1;display=EFS
+/efs2         emmc   /dev/block/mmcblk0p13 flags=backup=1;subpartitionof=/efs1
+/efs3         emmc   /dev/block/mmcblk0p14 flags=backup=1;subpartitionof=/efs1
+```
 
 This lumps all 3 partitions into a single "EFS" entry in the TWRP GUI allowing all three to be backed up and restored together under a single entry.
 
@@ -76,11 +84,15 @@ Once you get Omni or CM synced and your TWRP flags set, you should do a source `
 
 After `lunch` finishes successfully for your device this is the command used for most devices:
 
-        make clean && make -j# recoveryimage
+```
+make clean && make -j# recoveryimage
+```
 
 Replace the # with the core count +1, so if you have a dual core it's -j3 and a quad core becomes -j5, etc. If you're dealing with a "typical" Samsung device, then you'll need to run:
 
-        make -j# bootimage
+```
+make -j# bootimage
+```
 
 Most Samsung devices have the recovery included as an extra ramdisk in the boot image instead of a separate recovery partition as found on most other devices.
 
