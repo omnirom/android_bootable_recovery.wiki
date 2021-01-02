@@ -1,12 +1,14 @@
 Note: If you add or change any flags, you will need to make clean or make clobber before recompiling or your flag changes will not be picked up.
 
-Now that you have the source code, you'll need to set or change a few build flags for your device(s). Find the BoardConfig.mk for your device. The BoardConfig.mk is in your devices/manufacturer/codename folder (e.g. devices/lge/hammerhead/BoardConfig.mk). First, scan the BoardConfig.mk file for
-TARGET_RECOVERY_INITRC :=
+Now that you have the source code, you'll need to set or change a few build flags for your device(s). Find the BoardConfig.mk for your device. The BoardConfig.mk is in your devices/manufacturer/codename folder (e.g. devices/lge/hammerhead/BoardConfig.mk). First, scan the BoardConfig.mk file for `TARGET_RECOVERY_INITRC :=`.
+
 If your device has this line, it will have a path to a custom, prebuilt init.rc that is used in recovery. Most likely you will need to change the custom init.rc slightly. Find the recovery's init.rc file and open it. Near the top you will see something like this:
 
-        on init
-        	export PATH /sbin
-        	export LD_LIBRARY_PATH .:/sbin
+```
+on init
+	export PATH /sbin
+	export LD_LIBRARY_PATH .:/sbin
+```
 
 Add the last line needed. This line is needed to get the linker running. Unlike ClockworkMod, TWRP is a dynamically linked recovery. Dynamic linking allows us to save a considerable amount of space to help make sure that TWRP recovery images will fit on more devices. It also lets us use dynamically linked touchscreen binaries as seen on the Motorola Photon and Atrix and the HP TouchPad without having to mount /system.
 
@@ -55,9 +57,11 @@ In addition to the resolution, we have the following build flags:
 Here's some flags that may help you, but are not specific to TWRP (works in CWM too):
 This flag has multiple options, but can be used to set different graphics modes that may be need to correct color space issues on some devices:
 
-        TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
-        TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
-        TARGET_RECOVERY_PIXEL_FORMAT := "RGB_565"
+```
+TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
+TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
+TARGET_RECOVERY_PIXEL_FORMAT := "RGB_565"
+```
 
 `BOARD_HAS_FLIPPED_SCREEN := true` -- flips the screen upside down for screens that were mounted upside-down
 
