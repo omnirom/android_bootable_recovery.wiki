@@ -12,13 +12,15 @@ For TWRP < 2.5:
 
 The below is how you can add custom / special partitions to the list of partitions available for backup. The `SP1_NAME` must match the name of a partition defined in recovery.fstab. The `SP1_DISPLAY_NAME` is the name displayed on the backup page if it needs to be different than `SP1_NAME`. `SP1_BACKUP_METHOD` defines how the partition should be backed up (files or image). And `SP1_MOUNTABLE` determines if the partition can be mounted.
 
-        SP1_NAME := "pds"
-        SP1_BACKUP_METHOD := files
-        SP1_MOUNTABLE := 1
-        SP2_NAME := "osh"
-        SP2_DISPLAY_NAME := "Webtop"
-        SP2_BACKUP_METHOD := files
-        SP2_MOUNTABLE := 1
-        SP3_NAME := "preinstall"
-        SP3_BACKUP_METHOD := image
-        SP3_MOUNTABLE := 0
+```
+SP1_NAME := "pds"
+SP1_BACKUP_METHOD := files
+SP1_MOUNTABLE := 1
+SP2_NAME := "osh"
+SP2_DISPLAY_NAME := "Webtop"
+SP2_BACKUP_METHOD := files
+SP2_MOUNTABLE := 1
+SP3_NAME := "preinstall"
+SP3_BACKUP_METHOD := image
+SP3_MOUNTABLE := 0
+```
